@@ -1,0 +1,3 @@
+BookVerse uses custom Flutter-painted onboarding illustrations and remote
+Google Books cover art at runtime. This asset folder is reserved for future
+brand images, screenshots, and store-listing artwork.
