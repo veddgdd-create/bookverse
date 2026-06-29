@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('parses Google Books volume safely', () {
-    final book = BookModel.fromGoogleJson({
+    final book = BookModel.fromGoogleJson(const {
       'id': 'abc',
       'volumeInfo': {
         'title': 'Flutter in Action',

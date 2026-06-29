@@ -177,12 +177,9 @@ class _BookDetailsScreenState extends ConsumerState<BookDetailsScreen> {
     }
   }
 
-  void _share() {
-    SharePlus.instance.share(
-      ShareParams(
-        text:
-            '${_book.title}\n${_book.infoLink.isNotEmpty ? _book.infoLink : _book.previewLink}',
-      ),
+  Future<void> _share() async {
+    await Share.share(
+      '${_book.title}\n${_book.infoLink.isNotEmpty ? _book.infoLink : _book.previewLink}',
     );
   }
 }

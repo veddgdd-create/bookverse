@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../core/di/service_locator.dart';
 import '../data/books_repository.dart';
@@ -41,18 +40,18 @@ final recentSearchesProvider = Provider<List<String>>((ref) {
 
 final searchBooksProvider =
     StateNotifierProvider<SearchBooksController, SearchState>((ref) {
-      return SearchBooksController(ref.watch(booksRepositoryProvider), ref);
-    });
+  return SearchBooksController(ref.watch(booksRepositoryProvider), ref);
+});
 
 final pagedCategoryProvider =
     StateNotifierProvider.family<PagedBooksController, PagedBooksState, String>(
-      (ref, category) {
-        return PagedBooksController(
-          ref.watch(booksRepositoryProvider),
-          category,
-        );
-      },
+  (ref, category) {
+    return PagedBooksController(
+      ref.watch(booksRepositoryProvider),
+      category,
     );
+  },
+);
 
 class HomeBooks {
   const HomeBooks({
@@ -100,7 +99,7 @@ class SearchState {
 
 class SearchBooksController extends StateNotifier<SearchState> {
   SearchBooksController(this._repository, this._ref)
-    : super(const SearchState());
+      : super(const SearchState());
 
   final BooksRepository _repository;
   final Ref _ref;
@@ -137,7 +136,7 @@ class PagedBooksState {
 
 class PagedBooksController extends StateNotifier<PagedBooksState> {
   PagedBooksController(this._repository, this.category)
-    : super(const PagedBooksState()) {
+      : super(const PagedBooksState()) {
     loadMore();
   }
 

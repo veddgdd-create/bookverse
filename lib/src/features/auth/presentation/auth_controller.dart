@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 
 import '../../../core/di/service_locator.dart';
 import '../data/auth_repository.dart';
@@ -38,7 +37,7 @@ class AuthState {
 
 class AuthController extends StateNotifier<AuthState> {
   AuthController(this._repository)
-    : super(AuthState(user: _repository.currentUser));
+      : super(AuthState(user: _repository.currentUser));
 
   final AuthRepository _repository;
 
